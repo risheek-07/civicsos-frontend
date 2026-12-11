@@ -24,8 +24,7 @@ import {
 import ShineButton from './components/ShineButton';
 import { LoginHazardMascot, PostLoginHazardSlideshow, AmbientHazardSimulation } from './components/HazardAnimations';
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-
+const API_BASE = import.meta.env.VITE_API_BASE || "https://boundary-capability-enterprises-ambient.trycloudflare.com";
 const STATUSES = ['Received', 'Acknowledged', 'Assigned', 'In Progress', 'Resolved', 'Rejected'];
 
 const DEPARTMENTS = [
