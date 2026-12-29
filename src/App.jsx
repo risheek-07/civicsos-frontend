@@ -24,7 +24,7 @@ import {
 import ShineButton from './components/ShineButton';
 import { LoginHazardMascot, PostLoginHazardSlideshow, AmbientHazardSimulation } from './components/HazardAnimations';
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+const API_BASE = import.meta.env.VITE_API_BASE || '';
 
 const STATUSES = ['Received', 'Acknowledged', 'Assigned', 'In Progress', 'Resolved', 'Rejected'];
 
@@ -575,7 +575,7 @@ export default function App() {
                 Priority #{rank}
               </span>
             )}
-            <h3 className="text-lg font-extrabold text-[#3D5547]">{r.type}</h3>
+            <h3 className="text-lg font-extrabold text-[#3D5547]">{r.dept || 'BBMP'}</h3>
             <span className="rounded-full bg-[#7A1C1C] px-3 py-0.5 text-xs font-extrabold text-[#FAF2D6]">
               {r.pri}
             </span>
@@ -631,8 +631,8 @@ export default function App() {
           <p className="text-xs text-[#5A7865] flex items-center gap-2 mt-2">
             <AlertTriangle className="w-3.5 h-3.5 text-[#7A1C1C]" />
             <span>
-              <b className="text-[#7A1C1C]">{r.code}</b> · {timeAgo(r.ts)} · Dept:{' '}
-              <b className="text-[#3D5547]">{r.dept}</b>
+              <b className="text-[#7A1C1C]">{r.code}</b> · {timeAgo(r.ts)} · Type:{' '}
+              <b className="text-[#3D5547]">{r.type}</b>
             </span>
           </p>
 
@@ -954,16 +954,16 @@ export default function App() {
                   <div className="rounded-2xl bg-[#FAF2D6] p-5 text-[#3D5547] my-4">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span className="rounded-full bg-[#5A7865] px-3 py-0.5 text-xs font-extrabold text-[#FAF2D6]">
-                        AI Detected Type
+                        Assigned Authority
                       </span>
-                      <b className="text-lg text-[#7A1C1C]">{dispatchedReport.type}</b>
+                      <b className="text-lg text-[#7A1C1C]">{dispatchedReport.dept || 'BBMP'}</b>
                       <span className="rounded-full bg-[#7A1C1C] px-3 py-0.5 text-xs font-extrabold text-[#FAF2D6]">
                         {dispatchedReport.pri} Priority
                       </span>
                     </div>
                     <p className="text-sm leading-relaxed">{dispatchedReport.desc}</p>
                     <p className="mt-3 text-xs font-bold text-[#5A7865]">
-                      Assigned Authority: <span className="text-[#7A1C1C]">{dispatchedReport.dept}</span> · Reporter:{' '}
+                      AI Detected Type: <span className="text-[#7A1C1C]">{dispatchedReport.type}</span> · Reporter:{' '}
                       {repName} ({repPhone})
                     </p>
                   </div>
@@ -1149,16 +1149,16 @@ export default function App() {
                   <div className="rounded-2xl bg-[#FAF2D6] p-5 text-[#3D5547] my-4">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span className="rounded-full bg-[#5A7865] px-3 py-0.5 text-xs font-extrabold text-[#FAF2D6]">
-                        AI Detected Type
+                        Assigned Authority
                       </span>
-                      <b className="text-lg text-[#7A1C1C]">{dispatchedReport.type}</b>
+                      <b className="text-lg text-[#7A1C1C]">{dispatchedReport.dept || 'BBMP'}</b>
                       <span className="rounded-full bg-[#7A1C1C] px-3 py-0.5 text-xs font-extrabold text-[#FAF2D6]">
                         {dispatchedReport.pri} Priority
                       </span>
                     </div>
                     <p className="text-sm leading-relaxed">{dispatchedReport.desc}</p>
                     <p className="mt-3 text-xs font-bold text-[#5A7865]">
-                      Assigned Authority: <span className="text-[#7A1C1C]">{dispatchedReport.dept}</span> · Reporter:{' '}
+                      AI Detected Type: <span className="text-[#7A1C1C]">{dispatchedReport.type}</span> · Reporter:{' '}
                       {repName} ({repPhone})
                     </p>
                   </div>
